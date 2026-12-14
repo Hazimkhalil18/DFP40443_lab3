@@ -16,7 +16,8 @@ $password = (string) filter_input(INPUT_POST, 'password');
     $users = load_users(__DIR__ . '/users.php'); 
 } catch (\RuntimeException $ex) { 
     // Butiran untuk pembangun sahaja | Details for developers only     
-error_log($ex->getMessage());     header('Location: login.php?error=system');     exit; 
+error_log($ex->getMessage());     header('Location: login.php?error=system');     
+exit; 
 } 
  
 $user = $users[$email] ?? null; if ($user && password_verify($password, $user['hash'])) 
